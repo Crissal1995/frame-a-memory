@@ -6,22 +6,22 @@ import { strings } from '../config/strings';
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-cream-200 bg-cream-100">
+<footer class="border-cream-200 bg-cream-100 border-t">
   <div class="container-page py-12">
     <div class="grid gap-10 md:grid-cols-4">
       <div>
-        <a href="#top" class="flex items-center gap-2 font-display text-2xl font-bold text-ink">
+        <a href="#top" class="font-display text-ink flex items-center gap-2 text-2xl font-bold">
           <Logo class="h-9 w-9 shrink-0" />
           <span>{site.name}</span>
         </a>
-        <p class="mt-3 text-ink-soft">{strings.footer.tagline}</p>
+        <p class="text-ink-soft mt-3">{strings.footer.tagline}</p>
       </div>
 
       <div>
-        <h2 class="text-sm font-bold uppercase tracking-widest text-terra-600">
+        <h2 class="text-terra-600 text-sm font-bold tracking-widest uppercase">
           {strings.footer.contact}
         </h2>
-        <ul class="mt-3 space-y-2 text-ink-soft">
+        <ul class="text-ink-soft mt-3 space-y-2">
           <li>
             <a class="hover:text-ink" href={`mailto:${site.contact.email}`}>
               {site.contact.email}
@@ -37,10 +37,10 @@ const year = new Date().getFullYear();
       </div>
 
       <div>
-        <h2 class="text-sm font-bold uppercase tracking-widest text-terra-600">
+        <h2 class="text-terra-600 text-sm font-bold tracking-widest uppercase">
           {strings.footer.legal}
         </h2>
-        <ul class="mt-3 space-y-2 text-ink-soft">
+        <ul class="text-ink-soft mt-3 space-y-2">
           <li>
             <a class="hover:text-ink" href="/privacy">
               {strings.footer.privacy}
@@ -57,18 +57,18 @@ const year = new Date().getFullYear();
       </div>
 
       <div>
-        <h2 class="text-sm font-bold uppercase tracking-widest text-terra-600">
+        <h2 class="text-terra-600 text-sm font-bold tracking-widest uppercase">
           {strings.footer.payments}
         </h2>
         <div class="mt-3 flex flex-wrap gap-2">
           {site.payments.methods.map((method) => (
-            <span class="rounded-full border border-cream-300 bg-white px-3 py-1 text-sm font-bold text-ink">
+            <span class="border-cream-300 text-ink rounded-full border bg-white px-3 py-1 text-sm font-bold">
               {method}
             </span>
           ))}
         </div>
 
-        <h2 class="mt-6 text-sm font-bold uppercase tracking-widest text-terra-600">
+        <h2 class="text-terra-600 mt-6 text-sm font-bold tracking-widest uppercase">
           {strings.footer.followUs}
         </h2>
         <div class="mt-3 flex gap-4">
@@ -94,7 +94,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="mt-10 border-t border-cream-200 pt-6 text-sm text-ink-soft">
+    <div class="border-cream-200 text-ink-soft mt-10 border-t pt-6 text-sm">
       © {year} {site.name} · KVK {site.legal.kvk} · VAT {site.legal.vat}
     </div>
   </div>

@@ -24,7 +24,7 @@ const formConfig = JSON.stringify({
     <p class="text-ink-soft mt-4">{strings.form.description}</p>
 
     {!configured && (
-      <p role="alert" class="bg-ochre-300/40 mt-6 rounded-tile p-4 text-sm font-semibold">
+      <p role="alert" class="bg-ochre-300/40 rounded-tile mt-6 p-4 text-sm font-semibold">
         {strings.form.notConfigured}
       </p>
     )}
@@ -172,7 +172,7 @@ const formConfig = JSON.stringify({
           id="consent"
           name="consent"
           type="checkbox"
-          class="mt-1 h-4 w-4 accent-terra-600"
+          class="accent-terra-600 mt-1 h-4 w-4"
           required
         />
         <label class="text-sm leading-relaxed" for="consent">

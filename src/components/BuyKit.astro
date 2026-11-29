@@ -37,7 +37,7 @@ const products = (await getCollection('products')).sort(
             <p class="text-ink-soft mt-2 flex-1 text-sm leading-relaxed">
               {product.data.description}
             </p>
-            <p class="mt-3 text-sm text-ink-soft">
+            <p class="text-ink-soft mt-3 text-sm">
               {product.data.tileCount} {strings.buyKit.tiles}
             </p>
             <p class="mt-1 text-xl font-bold">{formatPrice(product.data.price)}</p>
