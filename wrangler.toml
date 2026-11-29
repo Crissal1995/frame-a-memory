@@ -6,3 +6,6 @@ compatibility_date = "2025-11-01"
 
 [assets]
 directory = "./dist"
+
+# Section needed to run `bunx wrangler preview`. Can be empty.
+[previews]
