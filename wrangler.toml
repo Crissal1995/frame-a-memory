@@ -1,9 +1,11 @@
-# Cloudflare Pages configuration.
-#
-# This file is used by `bun run deploy` (direct upload). If you deploy via the
-# Cloudflare Pages Git integration instead, set the build command and output
-# directory in the dashboard — see README.md.
+# Cloudflare Workers static assets configuration.
+# https://developers.cloudflare.com/workers/static-assets/
 
-name = "paint-a-piece-frame-a-memory"
+name = "frame-a-memory"
 compatibility_date = "2025-11-01"
-pages_build_output_dir = "dist"
+
+[assets]
+directory = "./dist"
+
+# Section needed to run `bunx wrangler preview`. Can be empty.
+[previews]
