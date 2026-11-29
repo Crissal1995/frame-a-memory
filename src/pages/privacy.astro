@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+---
+
+<Layout
+  title={`Privacy policy — ${site.name}`}
+  description="How we handle personal data submitted through the event inquiry form."
+>
+  <section class="section">
+    <div class="container-page max-w-3xl">
+      <h1 class="section-title">Privacy policy</h1>
+
+      <!-- TODO: Replace this entire placeholder with a real, reviewed privacy policy. -->
+      <div class="text-ink-soft mt-8 space-y-4 leading-relaxed">
+        <p>
+          This is a placeholder privacy policy. Replace it with a real policy that covers, at a
+          minimum, the data you collect through the event inquiry form (name, email address, phone
+          number and event details), how long you keep it, and the third parties involved (the form
+          service and payment provider).
+        </p>
+        <p>
+          The event inquiry form is processed by a third-party form service; its processing terms
+          apply to submissions. Kit purchases are handled by Stripe Payment Links; Stripe's privacy
+          policy applies to the checkout.
+        </p>
+        <p>This site does not use cookies for tracking and analytics are disabled by default.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
