@@ -1,0 +1,9 @@
+# Cloudflare Pages configuration.
+#
+# This file is used by `bun run deploy` (direct upload). If you deploy via the
+# Cloudflare Pages Git integration instead, set the build command and output
+# directory in the dashboard — see README.md.
+
+name = "paint-a-piece-frame-a-memory"
+compatibility_date = "2025-11-01"
+pages_build_output_dir = "dist"
