@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "dist/",
+    "node_modules/",
+    ".astro/",
+    "public/",
+    ".wrangler/",
+    "src/env.d.ts",
+    "bun.lock"
+  ],
+  "singleQuote": true,
+  "astro": true,
+  "sortTailwindcss": true
+}
