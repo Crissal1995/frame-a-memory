@@ -27,15 +27,42 @@ bun dev
 
 ### Scripts
 
-| Command                 | What it does                                    |
-| ----------------------- | ----------------------------------------------- |
-| `bun dev`               | Start the dev server                            |
-| `bun build`             | Production build into `dist/`                   |
-| `bun preview`           | Preview the production build locally            |
-| `bun check`             | Type-check with `astro check` (must pass)       |
-| `bun lint` / `lint:fix` | Lint with ESLint                                |
-| `bun format`            | Format with Prettier                            |
-| `bun run deploy`        | Upload `dist/` to Cloudflare Pages via wrangler |
+| Command                   | What it does                                         |
+| ------------------------- | ---------------------------------------------------- |
+| `bun dev`                 | Start the dev server                                 |
+| `bun build`               | Production build into `dist/`                        |
+| `bun preview`             | Preview the production build locally                 |
+| `bun check`               | Type-check with `astro check` (must pass)            |
+| `bun lint` / `lint:fix`   | Lint with ESLint                                     |
+| `bun format`              | Format with Prettier                                 |
+| `bun test` / `test:watch` | Run unit tests with Vitest (`vitest run` / `vitest`) |
+| `bun run deploy`          | Upload `dist/` to Cloudflare Pages via wrangler      |
+
+---
+
+## Testing & CI
+
+Unit tests live next to the code they cover (`src/**/*.test.ts`) and run with
+[Vitest](https://vitest.dev) via `bun test`. They cover:
+
+- pure helpers (`src/lib/price.ts`),
+- the site/string config and the event-form validation schema,
+- the Zod content collections (schema validity, `tileCount` ↔ `gridSize`,
+  Stripe link ↔ frame-color parity, referenced images, unique `sortOrder`s).
+
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request:
+
+```text
+bun run format:check → bun run lint → bun run check → bun run test → bun run build
+```
+
+The same checks are defined as local hooks in `prek.toml` ([prek](https://prek.j178.dev)),
+so they can run on every commit too:
+
+```bash
+prek install          # install the git pre-commit shim
+prek run --all-files  # run the checks manually
+```
 
 ---
 

@@ -1,21 +1,4 @@
-import { z } from 'zod';
-
-interface EventFormStrings {
-  errors: {
-    name: string;
-    email: string;
-    eventType: string;
-    groupSize: string;
-    location: string;
-    message: string;
-    consent: string;
-    generic: string;
-  };
-  sending: string;
-  success: string;
-  error: string;
-  submit: string;
-}
+import { createEventFormSchema, type EventFormStrings } from './event-form-schema';
 
 export interface EventFormConfig {
   endpoint: string;
@@ -44,18 +27,7 @@ export function initEventForm(): void {
   const statusElement = status;
   const submitButton = formElement.querySelector<HTMLButtonElement>('button[type="submit"]');
 
-  const schema = z.object({
-    name: z.string().trim().min(2, formStrings.errors.name),
-    email: z.email(formStrings.errors.email),
-    phone: z.string().trim().max(40),
-    eventType: z.string().min(1, formStrings.errors.eventType),
-    date: z.string(),
-    groupSize: z.string().trim().min(1, formStrings.errors.groupSize),
-    location: z.string().trim().min(2, formStrings.errors.location),
-    gridSize: z.string(),
-    message: z.string().trim().min(10, formStrings.errors.message),
-    consent: z.literal('on', formStrings.errors.consent),
-  });
+  const schema = createEventFormSchema(formStrings);
 
   function setFieldError(name: string, message: string): void {
     const errorEl = formElement.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
