@@ -1,8 +1,6 @@
 ---
-import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
-import { galleryImages } from '../data/gallery';
-import '../styles/global.css';
 
 const products = (await getCollection('products')).sort(
   (a, b) => a.data.sortOrder - b.data.sortOrder,
@@ -12,37 +10,12 @@ const faqs = (await getCollection('faq')).sort((a, b) => a.data.sortOrder - b.da
 const testimonials = await getCollection('testimonials');
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Content check</title>
-  </head>
-  <body class="bg-cream-50 p-8 text-ink">
-    <h1 class="font-display text-4xl text-terra-600">Content check</h1>
-    <ul>
-      <li>products: {products.length}</li>
-      <li>packages: {packages.length}</li>
-      <li>faqs: {faqs.length}</li>
-      <li>testimonials: {testimonials.length}</li>
-      <li>gallery: {galleryImages.length}</li>
-    </ul>
-
-    <h2 class="mt-6 font-bold">Products</h2>
-    {products.map((p) => (
-      <div class="flex items-center gap-4">
-        <Image src={p.data.images[0]} alt={p.data.name} width={80} />
-        <span>
-          {p.data.name} — {p.data.gridSize} — €{p.data.price}
-        </span>
-      </div>
-    ))}
-
-    <h2 class="mt-6 font-bold">Gallery</h2>
-    <div class="flex gap-2">
-      {galleryImages.map((g) => (
-        <Image src={g.src} alt={g.alt} width={80} />
-      ))}
-    </div>
-  </body>
-</html>
+<Layout>
+  <div id="top" class="container-page py-12">
+    <h1 class="font-display text-5xl text-terra-600">Content check</h1>
+    <p>
+      {products.length} products · {packages.length} packages · {faqs.length} faqs ·{' '}
+      {testimonials.length} testimonials
+    </p>
+  </div>
+</Layout>

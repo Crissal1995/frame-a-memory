@@ -1,0 +1,101 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+import { strings } from '../config/strings';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-cream-200 bg-cream-100">
+  <div class="container-page py-12">
+    <div class="grid gap-10 md:grid-cols-4">
+      <div>
+        <a href="#top" class="flex items-center gap-2 font-display text-2xl font-bold text-ink">
+          <Logo class="h-9 w-9 shrink-0" />
+          <span>{site.name}</span>
+        </a>
+        <p class="mt-3 text-ink-soft">{strings.footer.tagline}</p>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-widest text-terra-600">
+          {strings.footer.contact}
+        </h2>
+        <ul class="mt-3 space-y-2 text-ink-soft">
+          <li>
+            <a class="hover:text-ink" href={`mailto:${site.contact.email}`}>
+              {site.contact.email}
+            </a>
+          </li>
+          <li>
+            <a class="hover:text-ink" href={`tel:${site.contact.phone.replace(/\s/g, '')}`}>
+              {site.contact.phone}
+            </a>
+          </li>
+          <li>{site.contact.city}</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-widest text-terra-600">
+          {strings.footer.legal}
+        </h2>
+        <ul class="mt-3 space-y-2 text-ink-soft">
+          <li>
+            <a class="hover:text-ink" href="/privacy">
+              {strings.footer.privacy}
+            </a>
+          </li>
+          <li>
+            <a class="hover:text-ink" href="/terms">
+              {strings.footer.terms}
+            </a>
+          </li>
+          <li>KVK: {site.legal.kvk}</li>
+          <li>VAT: {site.legal.vat}</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-widest text-terra-600">
+          {strings.footer.payments}
+        </h2>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {site.payments.methods.map((method) => (
+            <span class="rounded-full border border-cream-300 bg-white px-3 py-1 text-sm font-bold text-ink">
+              {method}
+            </span>
+          ))}
+        </div>
+
+        <h2 class="mt-6 text-sm font-bold uppercase tracking-widest text-terra-600">
+          {strings.footer.followUs}
+        </h2>
+        <div class="mt-3 flex gap-4">
+          <a
+            href={site.social.instagram}
+            class="text-ink-soft hover:text-ink"
+            aria-label="Instagram"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Instagram
+          </a>
+          <a
+            href={site.social.facebook}
+            class="text-ink-soft hover:text-ink"
+            aria-label="Facebook"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-cream-200 pt-6 text-sm text-ink-soft">
+      © {year} {site.name} · KVK {site.legal.kvk} · VAT {site.legal.vat}
+    </div>
+  </div>
+</footer>

@@ -65,6 +65,11 @@
     @apply bg-terra-200 text-ink;
   }
 
+  /* Keep anchored sections clear of the sticky header. */
+  :where([id]) {
+    scroll-margin-top: 5.5rem;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-terra-500);
     outline-offset: 2px;
@@ -90,10 +95,6 @@
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
-  }
-
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors;
   }
 
   .btn-primary {

@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+import { strings } from '../config/strings';
+
+const nav = [
+  { href: '#how-it-works', label: strings.nav.howItWorks },
+  { href: '#gallery', label: strings.nav.gallery },
+  { href: '#occasions', label: strings.nav.occasions },
+  { href: '#sizes-pricing', label: strings.nav.pricing },
+  { href: '#buy-kit', label: strings.nav.kits },
+  { href: '#faq', label: strings.nav.faq },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-cream-200 bg-cream-50/90 backdrop-blur">
+  <div class="container-page flex items-center justify-between gap-4 py-3">
+    <a href="#top" class="flex items-center gap-2 font-display text-2xl font-bold text-ink">
+      <Logo class="h-9 w-9 shrink-0" />
+      <span>{site.shortName}</span>
+    </a>
+
+    <nav aria-label={strings.nav.primary} class="hidden items-center gap-1 md:flex">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          class="rounded-full px-3 py-2 text-sm font-semibold text-ink-soft hover:bg-terra-50 hover:text-ink"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <a href="#event-inquiry" class="btn-primary px-4 py-2 text-sm">
+      {strings.nav.bookEvent}
+    </a>
+  </div>
+
+  <nav aria-label={strings.nav.primary} class="border-t border-cream-200 md:hidden">
+    <div class="container-page flex gap-1 overflow-x-auto py-2">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          class="shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold text-ink-soft hover:bg-terra-50 hover:text-ink"
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  width="40"
+  height="40"
+  viewBox="0 0 40 40"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect
+    x="2.5"
+    y="2.5"
+    width="35"
+    height="35"
+    rx="9"
+    fill="var(--color-cream-50)"
+    stroke="var(--color-ink)"
+    stroke-width="3"
+  ></rect>
+  <rect x="8" y="8" width="10.5" height="10.5" rx="3" fill="var(--color-terra-500)"></rect>
+  <rect x="21.5" y="8" width="10.5" height="10.5" rx="3" fill="var(--color-ochre-400)"></rect>
+  <rect x="8" y="21.5" width="10.5" height="10.5" rx="3" fill="var(--color-sage-500)"></rect>
+  <rect x="21.5" y="21.5" width="10.5" height="10.5" rx="3" fill="var(--color-sky-400)"></rect>
+</svg>

@@ -1,0 +1,32 @@
+---
+import { site } from '../config/site';
+
+const origin = Astro.site?.origin;
+const url = Astro.site?.toString();
+const image = origin && site.seo.ogImage ? new URL(site.seo.ogImage, origin).toString() : undefined;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': origin ? `${origin}/#business` : undefined,
+  name: site.name,
+  description: site.description,
+  url,
+  email: site.contact.email,
+  telephone: site.contact.phone,
+  image,
+  priceRange: '€€',
+  paymentAccepted: site.payments.methods.join(', '),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.contact.city,
+    addressCountry: 'NL',
+  },
+  identifier: [
+    { '@type': 'PropertyValue', name: 'KVK', value: site.legal.kvk },
+    { '@type': 'PropertyValue', name: 'VAT', value: site.legal.vat },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
