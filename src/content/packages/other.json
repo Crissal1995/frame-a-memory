@@ -1,0 +1,7 @@
+{
+  "title": "Something Else",
+  "occasion": "Other",
+  "description": "Birthdays, family reunions, anniversaries, team days, school projects — if people are gathering, we can build a painting experience around it. Tell us your idea and we will make it work.",
+  "suggestedGridSizes": ["1x5", "5x5", "5x10"],
+  "image": "../../assets/packages/other.webp"
+}

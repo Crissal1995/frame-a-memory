@@ -1,0 +1,15 @@
+{
+  "name": "The Wide",
+  "gridSize": "5x10",
+  "tileCount": 50,
+  "suggestedGroupSize": "10–25",
+  "frameColors": ["Natural oak", "Black"],
+  "price": 199,
+  "stripePaymentLinks": {
+    "Natural oak": "https://buy.stripe.com/test_TODO_5x10_natural_oak",
+    "Black": "https://buy.stripe.com/test_TODO_5x10_black"
+  },
+  "images": ["../../assets/products/kit-5x10.webp"],
+  "description": "Fifty tiles for larger groups — corporate events, weddings and big celebrations.",
+  "sortOrder": 4
+}

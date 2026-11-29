@@ -1,0 +1,16 @@
+{
+  "name": "The Square",
+  "gridSize": "5x5",
+  "tileCount": 25,
+  "suggestedGroupSize": "5–10",
+  "frameColors": ["Natural oak", "Black", "White"],
+  "price": 129,
+  "stripePaymentLinks": {
+    "Natural oak": "https://buy.stripe.com/test_TODO_5x5_natural_oak",
+    "Black": "https://buy.stripe.com/test_TODO_5x5_black",
+    "White": "https://buy.stripe.com/test_TODO_5x5_white"
+  },
+  "images": ["../../assets/products/kit-5x5.webp"],
+  "description": "Twenty-five tiles in a square grid — our most popular size for team days, parties and family gatherings.",
+  "sortOrder": 3
+}

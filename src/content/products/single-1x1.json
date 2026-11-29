@@ -1,0 +1,16 @@
+{
+  "name": "The Single",
+  "gridSize": "1x1",
+  "tileCount": 1,
+  "suggestedGroupSize": "1",
+  "frameColors": ["Natural oak", "Black", "White"],
+  "price": 29.5,
+  "stripePaymentLinks": {
+    "Natural oak": "https://buy.stripe.com/test_TODO_1x1_natural_oak",
+    "Black": "https://buy.stripe.com/test_TODO_1x1_black",
+    "White": "https://buy.stripe.com/test_TODO_1x1_white"
+  },
+  "images": ["../../assets/products/kit-1x1.webp"],
+  "description": "One tile and a matching frame for a tiny, personal keepsake — a first brushstroke, a name, a date.",
+  "sortOrder": 1
+}

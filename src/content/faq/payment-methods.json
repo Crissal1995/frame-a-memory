@@ -1,0 +1,5 @@
+{
+  "question": "What payment methods do you accept?",
+  "answer": "Online kit orders are paid securely through Stripe Payment Links and support iDEAL and Wero. Event bookings are paid by invoice after you receive your quote.",
+  "sortOrder": 6
+}

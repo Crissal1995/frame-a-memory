@@ -1,0 +1,8 @@
+{
+  "title": "Retirement Send-off",
+  "occasion": "Retirement",
+  "description": "A heartfelt goodbye: colleagues each paint a tile with a message or memory, framed as one gift that celebrates years of work together.",
+  "suggestedGridSizes": ["5x5", "5x10"],
+  "startingPrice": 300,
+  "image": "../../assets/packages/retirement.webp"
+}

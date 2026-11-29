@@ -58,7 +58,7 @@
   }
 
   body {
-    @apply bg-cream-50 font-sans text-ink antialiased;
+    @apply bg-cream-50 text-ink font-sans antialiased;
   }
 
   ::selection {
@@ -97,26 +97,26 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-terra-600 px-6 py-3 font-bold text-cream-50 transition-colors hover:bg-terra-700;
+    @apply bg-terra-600 text-cream-50 hover:bg-terra-700 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold transition-colors;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-terra-600 px-6 py-3 font-bold text-terra-700 transition-colors hover:bg-terra-50;
+    @apply border-terra-600 text-terra-700 hover:bg-terra-50 inline-flex items-center justify-center gap-2 rounded-full border-2 px-6 py-3 font-bold transition-colors;
   }
 
   .card {
-    @apply rounded-tile bg-white shadow-card;
+    @apply rounded-tile shadow-card bg-white;
   }
 
   .section-title {
-    @apply font-display text-4xl font-bold text-ink sm:text-5xl;
+    @apply font-display text-ink text-4xl font-bold sm:text-5xl;
   }
 
   .section-eyebrow {
-    @apply text-sm font-bold uppercase tracking-widest text-terra-600;
+    @apply text-terra-600 text-sm font-bold tracking-widest uppercase;
   }
 
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-terra-600 focus:px-4 focus:py-2 focus:text-cream-50;
+    @apply focus:bg-terra-600 focus:text-cream-50 sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:px-4 focus:py-2;
   }
 }

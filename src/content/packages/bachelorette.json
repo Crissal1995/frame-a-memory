@@ -1,0 +1,8 @@
+{
+  "title": "Bachelorette Party",
+  "occasion": "Bachelorette",
+  "description": "Paint, laugh and make a keepsake the bride will treasure. Each guest paints a tile; together they form a one-of-a-kind memory of the day.",
+  "suggestedGridSizes": ["5x5"],
+  "startingPrice": 250,
+  "image": "../../assets/packages/bachelorette.webp"
+}

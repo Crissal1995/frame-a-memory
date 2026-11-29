@@ -3,6 +3,12 @@
   "compilerOptions": {
     "strict": true
   },
-  "include": [".astro/types.d.ts", "src/**/*", "astro.config.mjs", "eslint.config.mjs", "scripts/**/*"],
+  "include": [
+    ".astro/types.d.ts",
+    "src/**/*",
+    "astro.config.mjs",
+    "eslint.config.mjs",
+    "scripts/**/*"
+  ],
   "exclude": ["dist", "node_modules"]
 }

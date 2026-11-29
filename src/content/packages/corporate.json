@@ -1,0 +1,8 @@
+{
+  "title": "Corporate Team Event",
+  "occasion": "Corporate",
+  "description": "A relaxed, creative team-building session. We bring the tiles, frames, paint and guidance — your team paints individual tiles that come together as one shared piece for the office wall.",
+  "suggestedGridSizes": ["5x5", "5x10"],
+  "startingPrice": 350,
+  "image": "../../assets/packages/corporate.webp"
+}

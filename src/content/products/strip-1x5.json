@@ -1,0 +1,16 @@
+{
+  "name": "The Story Strip",
+  "gridSize": "1x5",
+  "tileCount": 5,
+  "suggestedGroupSize": "1–2",
+  "frameColors": ["Natural oak", "Black", "White"],
+  "price": 59,
+  "stripePaymentLinks": {
+    "Natural oak": "https://buy.stripe.com/test_TODO_1x5_natural_oak",
+    "Black": "https://buy.stripe.com/test_TODO_1x5_black",
+    "White": "https://buy.stripe.com/test_TODO_1x5_white"
+  },
+  "images": ["../../assets/products/kit-1x5.webp"],
+  "description": "Five tiles in a row — perfect for a couple, a family, or a five-moment story.",
+  "sortOrder": 2
+}
