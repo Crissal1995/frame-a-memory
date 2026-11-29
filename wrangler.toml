@@ -1,4 +1,8 @@
-# Cloudflare Worker configuration.
+# Cloudflare Workers static assets configuration.
 # https://developers.cloudflare.com/workers/static-assets/
 
 name = "frame-a-memory"
+compatibility_date = "2025-11-01"
+
+[assets]
+directory = "./dist"
