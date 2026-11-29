@@ -1,0 +1,25 @@
+---
+import { strings } from '../config/strings';
+---
+
+<section id="how-it-works" class="section">
+  <div class="container-page">
+    <p class="section-eyebrow">{strings.howItWorks.eyebrow}</p>
+    <h2 class="section-title mt-2">{strings.howItWorks.title}</h2>
+
+    <ol class="mt-10 grid gap-6 md:grid-cols-3">
+      {strings.howItWorks.steps.map((step, index) => (
+        <li class="card p-6">
+          <span
+            class="bg-terra-100 text-terra-700 flex h-12 w-12 items-center justify-center rounded-full text-xl font-bold"
+            aria-hidden="true"
+          >
+            {index + 1}
+          </span>
+          <h3 class="mt-4 text-xl font-bold">{step.title}</h3>
+          <p class="text-ink-soft mt-2">{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

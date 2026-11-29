@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { strings } from '../config/strings';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+  frameColor: string;
+}
+
+const { product, frameColor } = Astro.props;
+const href = product.data.stripePaymentLinks[frameColor];
+const label = `${strings.buyKit.orderKit} · ${frameColor}`;
+---
+
+<!--
+  Single place that turns a product variant into a checkout link.
+  Swap this for a cart / Stripe Checkout / Shopify call later without
+  touching the page layout.
+-->
+<a
+  href={href}
+  class="btn-primary px-4 py-2 text-sm"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={`${strings.buyKit.orderKit} ${product.data.name} in ${frameColor}`}
+>
+  {label}
+</a>

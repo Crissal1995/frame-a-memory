@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import { strings } from '../config/strings';
+
+const faqs = (await getCollection('faq')).sort((a, b) => a.data.sortOrder - b.data.sortOrder);
+---
+
+<section id="faq" class="section">
+  <div class="container-page max-w-3xl">
+    <p class="section-eyebrow">{strings.faq.eyebrow}</p>
+    <h2 class="section-title mt-2">{strings.faq.title}</h2>
+
+    <div class="mt-10 space-y-4">
+      {faqs.map((faq) => (
+        <details class="card group px-6 py-4">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold">
+            {faq.data.question}
+            <span
+              class="text-terra-600 group-open:rotate-45 text-2xl leading-none"
+              aria-hidden="true"
+            >
+              +
+            </span>
+          </summary>
+          <p class="text-ink-soft mt-3 leading-relaxed">{faq.data.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { strings } from '../config/strings';
+
+const testimonials = await getCollection('testimonials');
+---
+
+<section id="testimonials" class="section">
+  <div class="container-page">
+    <p class="section-eyebrow">{strings.testimonials.eyebrow}</p>
+    <h2 class="section-title mt-2">{strings.testimonials.title}</h2>
+
+    <ul class="mt-10 grid gap-6 md:grid-cols-3">
+      {testimonials.map((testimonial) => (
+        <li class="card flex flex-col p-6">
+          <blockquote class="flex-1">
+            <p class="text-ink text-lg leading-relaxed">“{testimonial.data.quote}”</p>
+            <footer class="mt-4 flex items-center gap-3">
+              {testimonial.data.image && (
+                <Image
+                  src={testimonial.data.image}
+                  alt=""
+                  width={48}
+                  height={48}
+                  class="rounded-full object-cover"
+                />
+              )}
+              <div>
+                <p class="font-bold">{testimonial.data.name}</p>
+                <p class="text-ink-soft text-sm">{testimonial.data.context}</p>
+              </div>
+            </footer>
+          </blockquote>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

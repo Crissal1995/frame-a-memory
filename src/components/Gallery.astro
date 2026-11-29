@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { galleryImages } from '../data/gallery';
+import { strings } from '../config/strings';
+---
+
+<section id="gallery" class="section">
+  <div class="container-page">
+    <p class="section-eyebrow">{strings.gallery.eyebrow}</p>
+    <h2 class="section-title mt-2">{strings.gallery.title}</h2>
+
+    <ul class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
+      {galleryImages.map((image) => (
+        <li>
+          <figure class="overflow-hidden rounded-tile bg-white shadow-card">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              widths={[400, 800]}
+              sizes="(min-width: 768px) 33vw, (min-width: 480px) 50vw, 100vw"
+              loading="lazy"
+              class="aspect-[4/3] w-full object-cover"
+            />
+            {image.caption && (
+              <figcaption class="text-ink-soft px-3 py-2 text-sm">{image.caption}</figcaption>
+            )}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

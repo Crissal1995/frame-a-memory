@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BuyButton from './BuyButton.astro';
+import { strings } from '../config/strings';
+import { formatPrice } from '../lib/price';
+
+const products = (await getCollection('products')).sort(
+  (a, b) => a.data.sortOrder - b.data.sortOrder,
+);
+---
+
+<section id="buy-kit" class="section">
+  <div class="container-page">
+    <p class="section-eyebrow">{strings.buyKit.eyebrow}</p>
+    <h2 class="section-title mt-2">{strings.buyKit.title}</h2>
+    <p class="text-ink-soft mt-4 max-w-2xl">{strings.buyKit.description}</p>
+
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {products.map((product) => (
+        <li class="card flex flex-col overflow-hidden">
+          <Image
+            src={product.data.images[0]}
+            alt={product.data.name}
+            widths={[400, 800]}
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+          />
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-bold">{product.data.name}</h3>
+              <span class="bg-terra-100 text-terra-700 rounded-full px-2.5 py-0.5 text-sm font-bold">
+                {product.data.gridSize}
+              </span>
+            </div>
+            <p class="text-ink-soft mt-2 flex-1 text-sm leading-relaxed">
+              {product.data.description}
+            </p>
+            <p class="mt-3 text-sm text-ink-soft">
+              {product.data.tileCount} {strings.buyKit.tiles}
+            </p>
+            <p class="mt-1 text-xl font-bold">{formatPrice(product.data.price)}</p>
+
+            <p class="mt-4 text-sm font-semibold">{strings.buyKit.frameColor}</p>
+            <div class="mt-2 flex flex-col gap-2">
+              {product.data.frameColors.map((frameColor) => (
+                <BuyButton product={product} frameColor={frameColor} />
+              ))}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

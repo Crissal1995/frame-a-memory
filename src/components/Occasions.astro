@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { strings } from '../config/strings';
+import { formatPrice } from '../lib/price';
+
+const packages = await getCollection('packages');
+const preferredOrder = ['corporate', 'bachelorette', 'retirement', 'other'];
+packages.sort((a, b) => preferredOrder.indexOf(a.id) - preferredOrder.indexOf(b.id));
+---
+
+<section id="occasions" class="section">
+  <div class="container-page">
+    <p class="section-eyebrow">{strings.occasions.eyebrow}</p>
+    <h2 class="section-title mt-2">{strings.occasions.title}</h2>
+    <p class="text-ink-soft mt-4 max-w-2xl">{strings.occasions.description}</p>
+
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {packages.map((pkg) => (
+        <li class="card flex flex-col overflow-hidden">
+          <Image
+            src={pkg.data.image}
+            alt={pkg.data.title}
+            widths={[400, 800]}
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+          />
+          <div class="flex flex-1 flex-col p-5">
+            <span class="bg-terra-100 text-terra-700 self-start rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
+              {pkg.data.occasion}
+            </span>
+            <h3 class="mt-3 text-xl font-bold">{pkg.data.title}</h3>
+            <p class="text-ink-soft mt-2 flex-1 text-sm leading-relaxed">{pkg.data.description}</p>
+
+            <p class="mt-4 text-sm font-semibold">
+              {strings.occasions.suggestedSizes}:{' '}
+              <span class="text-ink-soft font-normal">
+                {pkg.data.suggestedGridSizes.join(', ')}
+              </span>
+            </p>
+
+            <p class="mt-3 font-bold">
+              {pkg.data.startingPrice !== undefined
+                ? `${strings.occasions.startingAt} ${formatPrice(pkg.data.startingPrice)}`
+                : strings.occasions.onRequest}
+            </p>
+
+            <a href="#event-inquiry" class="btn-secondary mt-4 px-4 py-2 text-sm">
+              {strings.nav.bookEvent}
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

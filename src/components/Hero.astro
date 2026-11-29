@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero/hero.webp';
+import { strings } from '../config/strings';
+---
+
+<section id="top" class="section">
+  <div class="container-page grid items-center gap-10 lg:grid-cols-2">
+    <div>
+      <p class="section-eyebrow">{strings.hero.eyebrow}</p>
+      <h1 class="font-display text-terra-600 mt-3 text-5xl leading-none font-bold sm:text-6xl">
+        {strings.hero.title}
+      </h1>
+      <p class="text-ink-soft mt-5 max-w-xl text-lg leading-relaxed">{strings.hero.description}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#event-inquiry" class="btn-primary">
+          {strings.hero.ctaEvent}
+        </a>
+        <a href="#buy-kit" class="btn-secondary">
+          {strings.hero.ctaKit}
+        </a>
+      </div>
+    </div>
+
+    <div class="rounded-blob shadow-soft overflow-hidden">
+      <Image
+        src={heroImage}
+        alt={strings.hero.imageAlt}
+        widths={[640, 960, 1600]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
