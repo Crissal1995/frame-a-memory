@@ -1,0 +1,197 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '../config/site';
+import { strings } from '../config/strings';
+
+const products = await getCollection('products');
+const gridOptions = [...new Set(products.map((product) => product.data.gridSize))].sort();
+const eventTypes = Object.entries(strings.form.eventTypes) as [string, string][];
+
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
+const configured = accessKey.length > 0 && !accessKey.includes('YOUR_');
+const formConfig = JSON.stringify({
+  formStrings: strings.form,
+  endpoint: site.form.endpoint,
+  accessKey,
+  configured,
+});
+---
+
+<section id="event-inquiry" class="section">
+  <div class="container-page max-w-3xl">
+    <p class="section-eyebrow">{strings.form.eyebrow}</p>
+    <h2 class="section-title mt-2">{strings.form.title}</h2>
+    <p class="text-ink-soft mt-4">{strings.form.description}</p>
+
+    {!configured && (
+      <p role="alert" class="bg-ochre-300/40 mt-6 rounded-tile p-4 text-sm font-semibold">
+        {strings.form.notConfigured}
+      </p>
+    )}
+
+    <form id="event-form" class="card mt-8 p-6 sm:p-8" data-config={formConfig} novalidate>
+      <div class="sr-only" aria-hidden="true">
+        <label>
+          {strings.form.honeypot}
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label class="field-label" for="name">
+            {strings.form.name}
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            class="field-input"
+            placeholder={strings.form.namePlaceholder}
+            autocomplete="name"
+            required
+          />
+          <p class="field-error" data-error-for="name"></p>
+        </div>
+
+        <div>
+          <label class="field-label" for="email">
+            {strings.form.email}
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            class="field-input"
+            placeholder={strings.form.emailPlaceholder}
+            autocomplete="email"
+            required
+          />
+          <p class="field-error" data-error-for="email"></p>
+        </div>
+
+        <div>
+          <label class="field-label" for="phone">
+            {strings.form.phone}
+          </label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            class="field-input"
+            placeholder={strings.form.phonePlaceholder}
+            autocomplete="tel"
+          />
+          <p class="field-error" data-error-for="phone"></p>
+        </div>
+
+        <div>
+          <label class="field-label" for="eventType">
+            {strings.form.eventType}
+          </label>
+          <select id="eventType" name="eventType" class="field-input" required>
+            <option value="">{strings.form.eventTypePlaceholder}</option>
+            {eventTypes.map(([value, label]) => (
+              <option value={value}>{label}</option>
+            ))}
+          </select>
+          <p class="field-error" data-error-for="eventType"></p>
+        </div>
+
+        <div>
+          <label class="field-label" for="date">
+            {strings.form.date}
+          </label>
+          <input id="date" name="date" type="date" class="field-input" />
+          <p class="field-error" data-error-for="date"></p>
+        </div>
+
+        <div>
+          <label class="field-label" for="groupSize">
+            {strings.form.groupSize}
+          </label>
+          <input
+            id="groupSize"
+            name="groupSize"
+            type="text"
+            inputmode="numeric"
+            class="field-input"
+            placeholder={strings.form.groupSizePlaceholder}
+            required
+          />
+          <p class="field-error" data-error-for="groupSize"></p>
+        </div>
+
+        <div>
+          <label class="field-label" for="location">
+            {strings.form.location}
+          </label>
+          <input
+            id="location"
+            name="location"
+            type="text"
+            class="field-input"
+            placeholder={strings.form.locationPlaceholder}
+            autocomplete="address-level2"
+            required
+          />
+          <p class="field-error" data-error-for="location"></p>
+        </div>
+
+        <div>
+          <label class="field-label" for="gridSize">
+            {strings.form.gridSize}
+          </label>
+          <select id="gridSize" name="gridSize" class="field-input">
+            <option value="">{strings.form.gridSizePlaceholder}</option>
+            {gridOptions.map((size) => (
+              <option value={size}>{size}</option>
+            ))}
+          </select>
+          <p class="field-error" data-error-for="gridSize"></p>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="field-label" for="message">
+            {strings.form.message}
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            class="field-input"
+            placeholder={strings.form.messagePlaceholder}
+            required
+          ></textarea>
+          <p class="field-error" data-error-for="message"></p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-start gap-3">
+        <input
+          id="consent"
+          name="consent"
+          type="checkbox"
+          class="mt-1 h-4 w-4 accent-terra-600"
+          required
+        />
+        <label class="text-sm leading-relaxed" for="consent">
+          {strings.form.consent}
+        </label>
+      </div>
+      <p class="field-error" data-error-for="consent"></p>
+
+      <button type="submit" class="btn-primary mt-6 w-full sm:w-auto" disabled={!configured}>
+        {strings.form.submit}
+      </button>
+
+      <p id="form-status" role="status" aria-live="polite" tabindex="-1" class="mt-4 hidden"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { initEventForm } from '../scripts/event-form';
+
+  initEventForm();
+</script>

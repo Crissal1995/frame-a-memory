@@ -124,4 +124,16 @@
   .skip-link {
     @apply focus:bg-terra-600 focus:text-cream-50 sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:px-4 focus:py-2;
   }
+
+  .field-label {
+    @apply text-sm font-bold;
+  }
+
+  .field-input {
+    @apply border-cream-300 placeholder:text-ink-soft/60 focus:border-terra-500 text-ink mt-1 w-full rounded-lg border bg-white px-3 py-2;
+  }
+
+  .field-error {
+    @apply text-terra-700 mt-1 text-sm font-semibold;
+  }
 }
