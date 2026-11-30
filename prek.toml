@@ -32,15 +32,15 @@ hooks = [
 repo = "local"
 
 [[repos.hooks]]
-id = "format-check"
-name = "Format check"
-entry = "bun run format:check"
+id = "format"
+name = "Format typescript"
+entry = "bun run format"
 language = "system"
 pass_filenames = false
 
 [[repos.hooks]]
 id = "lint"
-name = "Lint"
+name = "Lint typescript"
 entry = "bun run lint"
 language = "system"
 pass_filenames = false
