@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Occasions from '../components/Occasions.astro';
+import EventForm from '../components/EventForm.astro';
+import { site } from '../config/site';
+import { strings } from '../config/strings';
+---
+
+<Layout
+  title={`${strings.pages.events.title} — ${site.name}`}
+  description={strings.pages.events.description}
+>
+  <PageHeader
+    eyebrow={strings.pages.events.eyebrow}
+    title={strings.pages.events.title}
+    description={strings.pages.events.description}
+  />
+  <Occasions />
+  <EventForm />
+</Layout>

@@ -4,48 +4,61 @@ import { site } from '../config/site';
 import { strings } from '../config/strings';
 
 const nav = [
-  { href: '#how-it-works', label: strings.nav.howItWorks },
-  { href: '#gallery', label: strings.nav.gallery },
-  { href: '#occasions', label: strings.nav.occasions },
-  { href: '#sizes-pricing', label: strings.nav.pricing },
-  { href: '#buy-kit', label: strings.nav.kits },
-  { href: '#faq', label: strings.nav.faq },
+  { href: '/', label: strings.nav.home },
+  { href: '/events', label: strings.nav.events },
+  { href: '/kits', label: strings.nav.kits },
 ];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="border-cream-200 bg-cream-50/90 sticky top-0 z-40 border-b backdrop-blur">
   <div class="container-page flex items-center justify-between gap-4 py-3">
-    <a href="#top" class="font-display text-ink flex items-center gap-2 text-2xl font-bold">
+    <a href="/" class="font-display text-ink flex items-center gap-2 text-2xl font-bold">
       <Logo class="h-9 w-9 shrink-0" />
       <span>{site.shortName}</span>
     </a>
 
     <nav aria-label={strings.nav.primary} class="hidden items-center gap-1 md:flex">
-      {nav.map((item) => (
-        <a
-          href={item.href}
-          class="text-ink-soft hover:bg-terra-50 hover:text-ink rounded-full px-3 py-2 text-sm font-semibold"
-        >
-          {item.label}
-        </a>
-      ))}
+      {nav.map((item) => {
+        const isActive = !item.href.includes('#') && currentPath === item.href;
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              'rounded-full px-3 py-2 text-sm font-semibold',
+              isActive ? 'bg-terra-100 text-ink' : 'text-ink-soft hover:bg-terra-50 hover:text-ink',
+            ]}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
     </nav>
 
-    <a href="#event-inquiry" class="btn-primary px-4 py-2 text-sm">
+    <a href="/events#event-inquiry" class="btn-primary px-4 py-2 text-sm">
       {strings.nav.bookEvent}
     </a>
   </div>
 
   <nav aria-label={strings.nav.primary} class="border-cream-200 border-t md:hidden">
     <div class="container-page flex gap-1 overflow-x-auto py-2">
-      {nav.map((item) => (
-        <a
-          href={item.href}
-          class="text-ink-soft hover:bg-terra-50 hover:text-ink shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold"
-        >
-          {item.label}
-        </a>
-      ))}
+      {nav.map((item) => {
+        const isActive = !item.href.includes('#') && currentPath === item.href;
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              'shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold',
+              isActive ? 'bg-terra-100 text-ink' : 'text-ink-soft hover:bg-terra-50 hover:text-ink',
+            ]}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
     </div>
   </nav>
 </header>

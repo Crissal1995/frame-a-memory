@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SizesPricing from '../components/SizesPricing.astro';
+import BuyKit from '../components/BuyKit.astro';
+import { site } from '../config/site';
+import { strings } from '../config/strings';
+---
+
+<Layout
+  title={`${strings.pages.kits.title} — ${site.name}`}
+  description={strings.pages.kits.description}
+>
+  <PageHeader
+    eyebrow={strings.pages.kits.eyebrow}
+    title={strings.pages.kits.title}
+    description={strings.pages.kits.description}
+  />
+  <SizesPricing />
+  <BuyKit />
+</Layout>

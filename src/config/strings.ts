@@ -8,6 +8,8 @@ export const strings = {
   skipToContent: 'Skip to content',
 
   nav: {
+    home: 'Home',
+    events: 'Workshops & events',
     howItWorks: 'How it works',
     gallery: 'Gallery',
     occasions: 'Occasions',
@@ -16,6 +18,21 @@ export const strings = {
     faq: 'FAQ',
     bookEvent: 'Book an event',
     primary: 'Primary',
+  },
+
+  pages: {
+    events: {
+      eyebrow: 'For teams, parties & groups',
+      title: 'Workshops & events',
+      description:
+        'We bring the tiles, frames, paint and a friendly host to your location. Pick a package and send an inquiry to get a quote.',
+    },
+    kits: {
+      eyebrow: 'Paint at home',
+      title: 'Buy a kit online',
+      description:
+        'Order a complete kit with tiles, a matching frame and paint. Check out securely via Stripe — iDEAL and Wero are supported.',
+    },
   },
 
   hero: {
