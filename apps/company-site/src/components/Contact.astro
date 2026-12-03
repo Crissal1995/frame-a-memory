@@ -1,0 +1,83 @@
+---
+import { site } from '../config/site';
+import { strings } from '../config/strings';
+import { productLink } from '../lib/links';
+---
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container-page">
+    <div class="card rounded-blob grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <p class="section-eyebrow">{strings.contact.eyebrow}</p>
+        <h2 id="contact-title" class="section-title mt-2">
+          {strings.contact.title}
+        </h2>
+        <p class="text-ink-soft mt-4 max-w-xl leading-relaxed">{strings.contact.description}</p>
+        <a href={`mailto:${site.contact.email}`} class="btn-primary mt-6">
+          {strings.contact.emailLabel}
+        </a>
+      </div>
+
+      <div>
+        <ul class="space-y-4">
+          <li>
+            <span class="text-terra-700 block text-xs font-bold tracking-widest uppercase">
+              {strings.contact.emailLabel}
+            </span>
+            <a
+              class="text-ink-soft hover:text-ink font-semibold break-all"
+              href={`mailto:${site.contact.email}`}
+            >
+              {site.contact.email}
+            </a>
+          </li>
+
+          {site.contact.phone && (
+            <li>
+              <span class="text-terra-700 block text-xs font-bold tracking-widest uppercase">
+                {strings.contact.phoneLabel}
+              </span>
+              <a
+                class="text-ink-soft hover:text-ink font-semibold"
+                href={`tel:${site.contact.phone.replace(/\s/g, '')}`}
+              >
+                {site.contact.phone}
+              </a>
+            </li>
+          )}
+
+          <li>
+            <span class="text-terra-700 block text-xs font-bold tracking-widest uppercase">
+              {strings.contact.cityLabel}
+            </span>
+            <p class="text-ink-soft font-semibold">{site.contact.city}</p>
+          </li>
+
+          <li>
+            <span class="text-terra-700 block text-xs font-bold tracking-widest uppercase">
+              {strings.contact.socialLabel}
+            </span>
+            <div class="text-ink-soft flex gap-4 font-semibold">
+              <a class="hover:text-ink" href={site.social.instagram} aria-label="Instagram">
+                Instagram
+              </a>
+              <a class="hover:text-ink" href={site.social.facebook} aria-label="Facebook">
+                Facebook
+              </a>
+            </div>
+          </li>
+        </ul>
+
+        <div class="border-cream-200 mt-6 border-t pt-6">
+          <p class="text-ink-soft text-sm leading-relaxed">{strings.contact.eventNote}</p>
+          <a
+            href={productLink('/events#event-inquiry')}
+            class="btn-secondary mt-3 px-4 py-2 text-sm"
+          >
+            {strings.contact.eventCta}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

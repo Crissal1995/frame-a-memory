@@ -1,0 +1,59 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+import { strings } from '../config/strings';
+import { productLink } from '../lib/links';
+
+const isHome = Astro.url.pathname === '/';
+const toHash = (hash: string) => (isHome ? hash : `/${hash}`);
+
+const nav = [
+  { href: toHash('#about'), label: strings.nav.about },
+  { href: toHash('#how-it-works'), label: strings.nav.howItWorks },
+  { href: toHash('#contact'), label: strings.nav.contact },
+];
+---
+
+<header class="border-cream-200 bg-cream-50/90 sticky top-0 z-40 border-b backdrop-blur">
+  <div class="container-page flex items-center justify-between gap-3 py-3">
+    <a
+      href="/"
+      class="font-display text-ink flex min-w-0 items-center gap-2 text-xl font-bold sm:text-2xl"
+      aria-label={`${site.name} — ${strings.nav.home}`}
+    >
+      <Logo class="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+      <span class="hidden truncate min-[380px]:inline">{site.shortName}</span>
+    </a>
+
+    <nav aria-label={strings.nav.primary} class="hidden items-center gap-1 md:flex">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          class="text-ink-soft hover:bg-terra-50 hover:text-ink rounded-full px-3 py-2 text-sm font-semibold"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href={productLink()}
+      class="btn-primary px-3 py-2 text-xs whitespace-nowrap sm:px-4 sm:text-sm"
+    >
+      {strings.nav.exploreProducts}
+    </a>
+  </div>
+
+  <nav aria-label={strings.nav.primary} class="border-cream-200 border-t md:hidden">
+    <div class="container-page flex gap-1 overflow-x-auto py-2">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          class="text-ink-soft hover:bg-terra-50 hover:text-ink shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold"
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>

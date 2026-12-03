@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+ * Design tokens — copied from the product site so both feel like one brand.
+ * Tailwind v4 uses CSS-first configuration via `@theme` (there is no JS config).
+ * ------------------------------------------------------------------------- */
+@theme {
+  /* Cream — page background and soft surfaces */
+  --color-cream-50: #fcf8f1;
+  --color-cream-100: #f7efe2;
+  --color-cream-200: #f0e2cd;
+  --color-cream-300: #e6d0b0;
+
+  /* Terracotta — primary brand color */
+  --color-terra-50: #fdf0ea;
+  --color-terra-100: #fadfd2;
+  --color-terra-200: #f4bfa6;
+  --color-terra-300: #ea9b77;
+  --color-terra-400: #df7a50;
+  --color-terra-500: #d2653b;
+  --color-terra-600: #bc5230;
+  --color-terra-700: #9c422a;
+  --color-terra-800: #7c3725;
+  --color-terra-900: #662f22;
+
+  /* Ink — text */
+  --color-ink: #332a25;
+  --color-ink-soft: #6b5d53;
+
+  /* Accents */
+  --color-sage-400: #92aa85;
+  --color-sage-500: #7c9a6d;
+  --color-sage-600: #64805a;
+  --color-sky-300: #a7c7df;
+  --color-sky-400: #6fa3c4;
+  --color-sky-500: #4d87ac;
+  --color-ochre-300: #f2d493;
+  --color-ochre-400: #e9c46a;
+  --color-ochre-500: #d9a83f;
+
+  /* Typography */
+  --font-display: 'Caveat', 'Comic Sans MS', cursive;
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Shape */
+  --radius-tile: 1rem;
+  --radius-blob: 2rem;
+
+  /* Elevation */
+  --shadow-soft: 0 8px 30px rgb(51 42 37 / 0.08);
+  --shadow-card: 0 4px 16px rgb(51 42 37 / 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-50 text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-terra-200 text-ink;
+  }
+
+  /* Keep anchored sections clear of the sticky header (two rows on mobile). */
+  :where([id]) {
+    scroll-margin-top: 7rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terra-500);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply bg-terra-600 text-cream-50 hover:bg-terra-700 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold transition-colors;
+  }
+
+  .btn-secondary {
+    @apply border-terra-600 text-terra-700 hover:bg-terra-50 inline-flex items-center justify-center gap-2 rounded-full border-2 px-6 py-3 font-bold transition-colors;
+  }
+
+  .card {
+    @apply rounded-tile shadow-card bg-white;
+  }
+
+  .section {
+    @apply py-10 sm:py-14;
+  }
+
+  .section-title {
+    @apply font-display text-ink text-4xl font-bold sm:text-5xl;
+  }
+
+  .section-eyebrow {
+    @apply text-terra-700 text-sm font-bold tracking-widest uppercase;
+  }
+
+  .skip-link {
+    @apply focus:bg-terra-600 focus:text-cream-50 sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:px-4 focus:py-2;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "painting-kits",
+  "title": "Painting kits for home",
+  "description": "Paint at your own pace, then frame the finished tiles as one shared piece.",
+  "image": "../../assets/products/painting-kits.webp",
+  "imageAlt": "A framed square grid of painted tiles in warm cream and terracotta tones",
+  "linkPath": "/kits",
+  "sortOrder": 2,
+  "featured": true
+}

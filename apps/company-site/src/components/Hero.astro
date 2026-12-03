@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import ProductCard from './ProductCard.astro';
+import { site } from '../config/site';
+import { strings } from '../config/strings';
+import { productLink } from '../lib/links';
+
+const products = (await getCollection('products'))
+  .filter((product) => product.data.featured)
+  .sort((a, b) => a.data.sortOrder - b.data.sortOrder)
+  .slice(0, 4);
+---
+
+<section id="top" class="pt-8 pb-4 sm:pt-12 lg:pb-12">
+  <div class="container-page grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-12">
+    <div class="min-w-0">
+      <p class="section-eyebrow">{strings.hero.eyebrow}</p>
+      <h1 class="font-display text-terra-600 mt-2 text-[2.6rem] leading-[0.95] font-bold text-balance sm:text-6xl lg:text-7xl">
+        {site.tagline}
+      </h1>
+      <p class="text-ink-soft mt-4 max-w-xl text-base leading-relaxed sm:mt-5 sm:text-lg">
+        {strings.hero.mission}
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href={productLink()} class="btn-primary">
+          {strings.hero.cta}
+        </a>
+      </div>
+      <p class="text-ink-soft mt-3 text-sm">{strings.hero.productsNote}</p>
+    </div>
+
+    <div class="min-w-0">
+      <h2 class="sr-only">{strings.hero.productsLabel}</h2>
+      <ul class="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:pb-0">
+        {products.map((product, index) => (
+          <li class="w-[76vw] max-w-[19rem] shrink-0 snap-start lg:w-auto lg:max-w-none">
+            <ProductCard
+              title={product.data.title}
+              description={product.data.description}
+              image={product.data.image}
+              imageAlt={product.data.imageAlt}
+              href={productLink(product.data.linkPath)}
+              eager={index === 0}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

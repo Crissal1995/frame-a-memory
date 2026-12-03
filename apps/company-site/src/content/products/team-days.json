@@ -1,0 +1,10 @@
+{
+  "id": "team-days",
+  "title": "Team & corporate days",
+  "description": "A relaxed creative session that ends with a piece for the office wall.",
+  "image": "../../assets/products/team-days.webp",
+  "imageAlt": "A framed grid of painted tiles in mixed warm and cool colours",
+  "linkPath": "/events",
+  "sortOrder": 3,
+  "featured": true
+}

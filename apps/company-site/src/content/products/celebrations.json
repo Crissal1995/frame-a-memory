@@ -1,0 +1,10 @@
+{
+  "id": "celebrations",
+  "title": "Weddings & celebrations",
+  "description": "Give every guest a tile to paint and turn the day into a framed keepsake.",
+  "image": "../../assets/products/celebrations.webp",
+  "imageAlt": "A framed grid of painted tiles with a row of sage-green tiles",
+  "linkPath": "/events",
+  "sortOrder": 4,
+  "featured": true
+}

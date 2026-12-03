@@ -1,0 +1,10 @@
+{
+  "id": "group-events",
+  "title": "Group painting events",
+  "description": "We bring the tiles, paint and a friendly host to your team, party or celebration.",
+  "image": "../../assets/products/group-events.webp",
+  "imageAlt": "A framed 5x5 grid of hand-painted tiles in terracotta, ochre, sage and sky blue",
+  "linkPath": "/events",
+  "sortOrder": 1,
+  "featured": true
+}

@@ -1,0 +1,37 @@
+---
+import { strings } from '../config/strings';
+import { productLink } from '../lib/links';
+---
+
+<section id="how-it-works" class="section bg-cream-100/70" aria-labelledby="how-it-works-title">
+  <div class="container-page">
+    <div class="max-w-2xl">
+      <p class="section-eyebrow">{strings.howItWorks.eyebrow}</p>
+      <h2 id="how-it-works-title" class="section-title mt-2 text-balance">
+        {strings.howItWorks.title}
+      </h2>
+      <p class="text-ink-soft mt-4 leading-relaxed">{strings.howItWorks.description}</p>
+    </div>
+
+    <ol class="mt-8 grid gap-4 md:grid-cols-3">
+      {strings.howItWorks.steps.map((step, index) => (
+        <li class="card p-6">
+          <span
+            class="bg-terra-100 text-terra-700 flex h-12 w-12 items-center justify-center rounded-full text-xl font-bold"
+            aria-hidden="true"
+          >
+            {index + 1}
+          </span>
+          <h3 class="mt-4 text-xl font-bold">{step.title}</h3>
+          <p class="text-ink-soft mt-2 leading-relaxed">{step.description}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-8">
+      <a href={productLink()} class="btn-primary">
+        {strings.howItWorks.cta}
+      </a>
+    </div>
+  </div>
+</section>
