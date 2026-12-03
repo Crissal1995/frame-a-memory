@@ -134,6 +134,13 @@ site; only framework-agnostic code belongs in shared packages.
 - Root `.gitignore`, `.oxfmtrc.json`, `prek.toml`, `renovate.json5` and
   `.github/` apply to the whole repository.
 
+## History
+
+This repository used to contain only the product site at the root. The company
+site was originally a separate Git repository; its full commit history was
+imported under `apps/company-site` when the monorepo was created, and the
+product site was moved into `apps/frame-a-memory`.
+
 ## License
 
 See [LICENSE](./LICENSE). The license is still a placeholder; both original
