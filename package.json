@@ -15,6 +15,8 @@
     "build:frame-a-memory": "bun run --filter frame-a-memory build",
     "build:company-site": "bun run --filter company-site build",
     "preview": "bun run --filter '*' preview",
+    "preview:wrangler:frame-a-memory": "cd apps/frame-a-memory && bunx wrangler preview",
+    "preview:wrangler:company-site": "cd apps/company-site && bunx wrangler preview",
     "check": "bun run --filter '*' check",
     "test": "bun run --filter '*' test",
     "test:watch": "bun run --filter '*' test:watch",
