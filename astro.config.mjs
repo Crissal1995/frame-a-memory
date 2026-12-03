@@ -12,8 +12,6 @@ const SITE = 'https://example.com';
 export default defineConfig({
   site: SITE,
   output: 'static',
-  // Fixed dev port so every site in the monorepo can run at once.
-  server: { port: 4321 },
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
