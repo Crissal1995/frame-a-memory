@@ -1,211 +1,147 @@
-# Paint a Piece, Frame a Memory
+# Paint a Piece — monorepo
 
-A fast, static one-page marketing site for a group painting experience: people paint
-tiles together and the tiles are framed as one shared piece. The site converts visitors
-into **event inquiries** and **kit purchases**.
+One repository for the Paint a Piece / Frame a Memory brand and company sites.
+Both are static [Astro](https://astro.build) sites built with **bun** workspaces.
 
-- **Stack:** Astro (static output), TypeScript (strict), Tailwind CSS v4, Zod content collections
-- **Package manager:** bun
-- **Forms:** Web3Forms (honeypot + client-side Zod validation)
-- **Payments (Phase 1):** Stripe Payment Links, one per kit variant, with iDEAL | Wero
+## Layout
 
-> Note: the original brief said pnpm, but this project was set up with **bun** at the
-> owner's request. All scripts use `bun`.
+```text
+apps/
+  frame-a-memory/   # product site: events, kits, inquiry form, checkout
+  company-site/     # company story, products overview, contact
+packages/           # shared code/data/design tokens (see packages/README.md)
+```
 
----
+Each app is self-contained (Astro config, `src/`, `public/`, `wrangler.toml`,
+tests) and deploys to its own Cloudflare project. Shared tooling lives at the
+root so every app uses the same formatter, linter, TypeScript strictness, git
+hooks, Renovate config and CI.
 
 ## Getting started
 
-Prerequisites: [bun](https://bun.sh) `>= 1.4`.
+Requires [bun](https://bun.sh) `1.4.5` (pinned in `package.json` and CI).
 
 ```bash
 bun install
-cp .env.example .env
-# edit .env and set PUBLIC_WEB3FORMS_ACCESS_KEY (get one at https://web3forms.com)
-bun dev
 ```
 
-### Scripts
-
-| Command                   | What it does                                         |
-| ------------------------- | ---------------------------------------------------- |
-| `bun dev`                 | Start the dev server                                 |
-| `bun build`               | Production build into `dist/`                        |
-| `bun preview`             | Preview the production build locally                 |
-| `bun check`               | Type-check with `astro check` (must pass)            |
-| `bun lint` / `lint:fix`   | Lint with ESLint                                     |
-| `bun format`              | Format with Prettier                                 |
-| `bun test` / `test:watch` | Run unit tests with Vitest (`vitest run` / `vitest`) |
-| `bun run deploy`          | Upload `dist/` to Cloudflare Pages via wrangler      |
-
----
-
-## Testing & CI
-
-Unit tests live next to the code they cover (`src/**/*.test.ts`) and run with
-[Vitest](https://vitest.dev) via `bun test`. They cover:
-
-- pure helpers (`src/lib/price.ts`),
-- the site/string config and the event-form validation schema,
-- the Zod content collections (schema validity, `tileCount` ↔ `gridSize`,
-  Stripe link ↔ frame-color parity, referenced images, unique `sortOrder`s).
-
-`.github/workflows/ci.yml` runs on every push to `main` and every pull request:
-
-```text
-bun run format:check → bun run lint → bun run check → bun run test → bun run build
-```
-
-The same checks are defined as local hooks in `prek.toml` ([prek](https://prek.j178.dev)),
-so they can run on every commit too:
+Run one site:
 
 ```bash
-prek install          # install the git pre-commit shim
-prek run --all-files  # run the checks manually
+bun run dev:frame-a-memory   # http://localhost:4321
+bun run dev:company-site     # http://localhost:4322
 ```
 
----
-
-## Content editing guide
-
-All editable content is validated by Zod. Entry ids come from file names, so keep
-file names stable.
-
-### `src/content/products/*.json`
-
-Kit products (grid size, tile count, price, frame colors, Stripe links, images).
-Add a new kit = add a new JSON file with a unique file name and a unique `sortOrder`.
-
-```json
-{
-  "name": "The Square",
-  "gridSize": "5x5",
-  "tileCount": 25,
-  "suggestedGroupSize": "5–10",
-  "frameColors": ["Natural oak", "Black", "White"],
-  "price": 129,
-  "stripePaymentLinks": {
-    "Natural oak": "https://buy.stripe.com/...",
-    "Black": "https://buy.stripe.com/...",
-    "White": "https://buy.stripe.com/..."
-  },
-  "images": ["../../assets/products/kit-5x5.webp"],
-  "description": "...",
-  "sortOrder": 3
-}
-```
-
-- `price` is in EUR.
-- Every `frameColors` entry must have a matching key in `stripePaymentLinks`.
-
-### `src/content/packages/*.json`
-
-Event packages (occasions). Omit `startingPrice` to show "On request".
-
-### `src/content/faq/*.json`
-
-FAQ entries, ordered by `sortOrder`.
-
-### `src/content/testimonials/*.json`
-
-Testimonials. `image` is optional.
-
-### Gallery images
-
-Drop optimized images (`.webp`/`.jpg`/`.avif`) into `src/assets/gallery/` — they are
-picked up automatically. Add alt text/captions in `src/data/gallery.ts` (keyed by file
-name). **Commit web-sized images only, never full-resolution originals.**
-
-### Static UI copy
-
-`src/config/strings.ts` holds all static user-facing copy in English. To add Dutch,
-create `strings.nl.ts` with the same shape and switch on locale.
-
-### Brand & site config
-
-- `src/config/site.ts` — business name, contact, KVK/VAT, socials, form endpoint, analytics
-- `astro.config.mjs` — production domain (single source of truth for `Astro.site`)
-- `src/styles/global.css` — **design tokens live in the `@theme` block** (Tailwind v4 uses
-  CSS-first config; there is no `tailwind.config.js`). Palette, fonts and radii are there.
-
----
-
-## Placeholders you still need to replace
-
-- [ ] **Domain** — `site` in `astro.config.mjs` (currently `https://example.com`)
-- [ ] **Contact** — email, phone, city in `src/config/site.ts`
-- [ ] **KVK & VAT numbers** — `src/config/site.ts` and footer
-- [ ] **Social links** — Instagram/Facebook in `src/config/site.ts`
-- [ ] **Web3Forms access key** — `.env` (see `.env.example`); without it the form is disabled
-- [ ] **Stripe Payment Links** — replace every `https://buy.stripe.com/test_TODO_*` in
-      `src/content/products/*.json`
-- [ ] **Logo & brand colors** — the current logo and palette are clearly marked placeholders
-- [ ] **Real images** — hero, gallery, products, packages, testimonials and `public/og.png`
-- [ ] **Legal text** — `/privacy` and `/terms` pages are TODO placeholders
-- [ ] **LICENSE** — choose a license (placeholder file at repo root)
-
----
-
-## Deployment (Cloudflare Pages)
-
-### Option A — Git integration (recommended)
-
-1. Push this repo to a public GitHub repository.
-2. In Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**.
-3. Select the repo and configure:
-   - **Production branch:** `main`
-   - **Build command:** `bun install && bun run build`
-   - **Build output directory:** `dist`
-4. Add the environment variable under **Settings → Environment variables**:
-   - `PUBLIC_WEB3FORMS_ACCESS_KEY` = your Web3Forms access key
-   - (optional) `PUBLIC_PLAUSIBLE_DOMAIN` = your domain, if you enable analytics
-5. Deploy. Every push to `main` deploys automatically.
-
-> The site is fully static (`output: "static"`), so no server adapter is required.
-
-### Option B — Direct upload
+Run both dev servers at once:
 
 ```bash
-bun run build
-bun run deploy   # wrangler pages deploy dist
+bun run dev
 ```
 
-`wrangler.toml` already points at `dist`.
+Each app has its own `.env.example`; copy it to `.env` inside the app directory
+when the site needs environment variables:
 
----
+```bash
+cp apps/frame-a-memory/.env.example apps/frame-a-memory/.env
+cp apps/company-site/.env.example apps/company-site/.env
+```
 
-## Enabling iDEAL | Wero in Stripe
+## Commands
 
-1. Create one Payment Link per kit variant in the Stripe dashboard.
-2. For each link, enable the payment methods you want to offer: iDEAL and Wero
-   (Stripe surfaces the relevant methods based on the customer's country/currency).
-3. Copy each link into the matching `stripePaymentLinks` entry in
-   `src/content/products/*.json`.
-4. Redeploy. No custom checkout code is needed in Phase 1.
+Run these from the repository root. They fan out to every workspace with
+`bun run --filter`, so a new app under `apps/` is picked up automatically.
 
----
+| Command                           | What it does                                         |
+| --------------------------------- | ---------------------------------------------------- |
+| `bun run dev`                     | Start every dev server (ports 4321 and 4322)         |
+| `bun run build`                   | Build every site into `apps/<site>/dist/`            |
+| `bun run check`                   | `astro check` in every site                          |
+| `bun run test`                    | Run every Vitest suite (`test:watch` for watch mode) |
+| `bun run lint` / `lint:fix`       | Lint the whole repo with oxlint                      |
+| `bun run format` / `format:check` | Format the whole repo with oxfmt                     |
+| `bun run deploy:frame-a-memory`   | Deploy the product site with `wrangler deploy`       |
+| `bun run deploy:company-site`     | Deploy the company site with `wrangler pages deploy` |
 
-## Architecture for the future webshop
+To work inside a single app you can still `cd apps/<site>` and run its own
+scripts (`bun run dev`, `bun run build`, `bun run check`, `bun run test`,
+`bun run deploy`).
 
-This site is intentionally Phase 1 (static). The upgrade path is already isolated:
+Recommended pre-push check:
 
-- **Stable product ids** — kit ids come from content file names; keep them stable.
-- **One buy button** — all purchase links flow through `src/components/BuyButton.astro`.
-  To move to a cart, Stripe Checkout, or Shopify, change only this component.
-- **Where the server pieces go later:**
-  - Add an SSR adapter (e.g. `@astrojs/cloudflare`) and set `output: "server"` in
-    `astro.config.mjs` when you need a cart or server-side pricing.
-  - Add cart/checkout logic as an Astro island or an API route under `src/pages/api/`.
-  - Product/pricing data stays in the `products` collection so a shop UI can read it
-    without a data migration.
+```bash
+bun run format:check && bun run lint && bun run check && bun run test && bun run build
+```
 
----
+The same checks are defined in `prek.toml` ([prek](https://prek.j178.dev)) and
+run in CI (`.github/workflows/ci.yaml`) on every pull request.
 
-## Notes
+> Tooling note: the `format` scripts invoke oxfmt's CLI through bun directly
+> (`bun node_modules/oxfmt/bin/oxfmt`). Bun's Windows bin shim can crash
+> sporadically even when formatting is clean; invoking the JS entrypoint avoids
+> that. `--threads=1` keeps the output deterministic in CI and git hooks.
 
-- No cookie banner is included because the site sets no cookies (analytics are off by
-  default; Plausible, if enabled, is cookie-less).
-- The form does not expose your email address in the HTML; Web3Forms routes submissions
-  to the inbox configured in its dashboard.
-- Placeholder images are generated by `scripts/generate-placeholders.mjs`
-  (`bun scripts/generate-placeholders.mjs`). Replace them with real assets.
+## Cloudflare
+
+Each site is a separate Cloudflare project connected to this one repository.
+Cloudflare supports this by giving every project its own **root directory**;
+see the [Pages monorepo docs](https://developers.cloudflare.com/pages/configuration/monorepos/)
+and the [Workers monorepo docs](https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/#monorepos).
+
+Because dependencies are installed from the workspace root, the build commands
+first walk up to the root, then build the one app.
+
+### Company site (Cloudflare Pages)
+
+| Setting                    | Value                                                                                 |
+| -------------------------- | ------------------------------------------------------------------------------------- |
+| **Root directory**         | `apps/company-site`                                                                   |
+| **Build command**          | `cd ../.. && bun install --frozen-lockfile && bun run build:company-site`             |
+| **Build output directory** | `dist`                                                                                |
+| **Build watch paths**      | `apps/company-site/*`, `packages/*`, `bun.lock`, `package.json`, `tsconfig.base.json` |
+
+### Product site (Cloudflare Workers static assets)
+
+| Setting               | Value                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| **Root directory**    | `apps/frame-a-memory`                                                                   |
+| **Build command**     | `cd ../.. && bun install --frozen-lockfile && bun run build:frame-a-memory`             |
+| **Deploy command**    | `bun run deploy` (defaults to `wrangler deploy`)                                        |
+| **Build watch paths** | `apps/frame-a-memory/*`, `packages/*`, `bun.lock`, `package.json`, `tsconfig.base.json` |
+
+Notes:
+
+- Build watch paths prevent a change in one app from rebuilding every project.
+  Include `packages/*` and `bun.lock` because a shared change can affect any site.
+- Cloudflare Pages supports at most five projects per repository.
+- If Pages runs an implicit install before the build command, set
+  `SKIP_DEPENDENCY_INSTALL=1` so only the explicit `bun install` runs.
+
+## Shared packages
+
+Add code that both sites must agree on (brand data, URLs, utility types,
+schemas) under `packages/` and depend on it with `workspace:*`. See
+[`packages/README.md`](./packages/README.md). Keep Astro/Tailwind setup per
+site; only framework-agnostic code belongs in shared packages.
+
+## Repository conventions
+
+- Single `bun.lock` and `node_modules/` at the root. Do not add lockfiles or
+  `node_modules/` inside apps.
+- Versions for shared dependencies are aligned across apps so bun installs one
+  copy. Update them together.
+- App-specific config (`astro.config.mjs`, `tsconfig.json`, `wrangler.toml`,
+  `.env.example`) stays in the app directory.
+- Root `.gitignore`, `.oxfmtrc.json`, `prek.toml`, `renovate.json5` and
+  `.github/` apply to the whole repository.
+
+## History
+
+This repository used to contain only the product site at the root. The company
+site was originally a separate Git repository; its full commit history was
+imported under `apps/company-site` when the monorepo was created, and the
+product site was moved into `apps/frame-a-memory`.
+
+## License
+
+See [LICENSE](./LICENSE). The license is still a placeholder; both original
+repositories carried their own placeholder license file.

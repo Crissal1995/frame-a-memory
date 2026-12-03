@@ -1,0 +1,32 @@
+---
+import { site } from '../config/site';
+
+const origin = Astro.site?.origin;
+const url = Astro.site?.toString();
+const logo = origin ? new URL('/favicon.svg', origin).toString() : undefined;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': origin ? `${origin}/#organization` : undefined,
+  name: site.name,
+  alternateName: site.shortName,
+  description: site.description,
+  url,
+  logo,
+  email: site.contact.email,
+  ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
+  sameAs: [site.social.instagram, site.social.facebook],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.contact.city,
+    addressCountry: site.contact.countryCode,
+  },
+  identifier: [
+    { '@type': 'PropertyValue', name: 'KVK', value: site.legal.kvk },
+    { '@type': 'PropertyValue', name: 'VAT', value: site.legal.vat },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

@@ -28,9 +28,13 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-bun-
 
+      # The root package is a bun workspace: one install covers every app
+      # and shared package in the monorepo.
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      # The root scripts fan out to every workspace, so adding an app to
+      # `apps/` automatically adds it to CI.
       - name: Check formatting
         run: bun run format:check
 

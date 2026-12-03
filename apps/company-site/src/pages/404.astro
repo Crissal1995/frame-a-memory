@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+import { strings } from '../config/strings';
+import { productLink } from '../lib/links';
+---
+
+<Layout
+  title={`${strings.notFound.title} — ${site.name}`}
+  description={strings.notFound.description}
+  noindex
+>
+  <section class="section">
+    <div class="container-page max-w-2xl text-center">
+      <p class="section-eyebrow">404</p>
+      <h1 class="section-title mt-2">{strings.notFound.title}</h1>
+      <p class="text-ink-soft mt-4 text-lg">{strings.notFound.description}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn-primary">
+          {strings.notFound.home}
+        </a>
+        <a href={productLink()} class="btn-secondary">
+          {strings.notFound.products}
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
