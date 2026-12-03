@@ -51,16 +51,16 @@ cp apps/company-site/.env.example apps/company-site/.env
 Run these from the repository root. They fan out to every workspace with
 `bun run --filter`, so a new app under `apps/` is picked up automatically.
 
-| Command                                | What it does                                            |
-| -------------------------------------- | ------------------------------------------------------- |
-| `bun run dev`                          | Start every dev server (ports 4321 and 4322)            |
-| `bun run build`                        | Build every site into `apps/<site>/dist/`               |
-| `bun run check`                        | `astro check` in every site                             |
-| `bun run test`                         | Run every Vitest suite (`test:watch` for watch mode)    |
-| `bun run lint` / `lint:fix`            | Lint the whole repo with oxlint                         |
-| `bun run format` / `format:check`      | Format the whole repo with oxfmt                        |
-| `bun run deploy:frame-a-memory`        | Deploy the product site with `wrangler deploy`          |
-| `bun run deploy:company-site`          | Deploy the company site with `wrangler pages deploy`    |
+| Command                           | What it does                                         |
+| --------------------------------- | ---------------------------------------------------- |
+| `bun run dev`                     | Start every dev server (ports 4321 and 4322)         |
+| `bun run build`                   | Build every site into `apps/<site>/dist/`            |
+| `bun run check`                   | `astro check` in every site                          |
+| `bun run test`                    | Run every Vitest suite (`test:watch` for watch mode) |
+| `bun run lint` / `lint:fix`       | Lint the whole repo with oxlint                      |
+| `bun run format` / `format:check` | Format the whole repo with oxfmt                     |
+| `bun run deploy:frame-a-memory`   | Deploy the product site with `wrangler deploy`       |
+| `bun run deploy:company-site`     | Deploy the company site with `wrangler pages deploy` |
 
 To work inside a single app you can still `cd apps/<site>` and run its own
 scripts (`bun run dev`, `bun run build`, `bun run check`, `bun run test`,
@@ -75,6 +75,11 @@ bun run format:check && bun run lint && bun run check && bun run test && bun run
 The same checks are defined in `prek.toml` ([prek](https://prek.j178.dev)) and
 run in CI (`.github/workflows/ci.yaml`) on every pull request.
 
+> Tooling note: the `format` scripts invoke oxfmt's CLI through bun directly
+> (`bun node_modules/oxfmt/bin/oxfmt`). Bun's Windows bin shim can crash
+> sporadically even when formatting is clean; invoking the JS entrypoint avoids
+> that. `--threads=1` keeps the output deterministic in CI and git hooks.
+
 ## Cloudflare
 
 Each site is a separate Cloudflare project connected to this one repository.
@@ -87,21 +92,21 @@ first walk up to the root, then build the one app.
 
 ### Company site (Cloudflare Pages)
 
-| Setting                    | Value                                                                         |
-| -------------------------- | ----------------------------------------------------------------------------- |
-| **Root directory**         | `apps/company-site`                                                           |
-| **Build command**          | `cd ../.. && bun install --frozen-lockfile && bun run build:company-site`     |
-| **Build output directory** | `dist`                                                                        |
+| Setting                    | Value                                                                                 |
+| -------------------------- | ------------------------------------------------------------------------------------- |
+| **Root directory**         | `apps/company-site`                                                                   |
+| **Build command**          | `cd ../.. && bun install --frozen-lockfile && bun run build:company-site`             |
+| **Build output directory** | `dist`                                                                                |
 | **Build watch paths**      | `apps/company-site/*`, `packages/*`, `bun.lock`, `package.json`, `tsconfig.base.json` |
 
 ### Product site (Cloudflare Workers static assets)
 
-| Setting              | Value                                                                      |
-| -------------------- | -------------------------------------------------------------------------- |
-| **Root directory**   | `apps/frame-a-memory`                                                      |
-| **Build command**    | `cd ../.. && bun install --frozen-lockfile && bun run build:frame-a-memory` |
-| **Deploy command**   | `bun run deploy` (defaults to `wrangler deploy`)                           |
-| **Build watch paths**| `apps/frame-a-memory/*`, `packages/*`, `bun.lock`, `package.json`, `tsconfig.base.json` |
+| Setting               | Value                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| **Root directory**    | `apps/frame-a-memory`                                                                   |
+| **Build command**     | `cd ../.. && bun install --frozen-lockfile && bun run build:frame-a-memory`             |
+| **Deploy command**    | `bun run deploy` (defaults to `wrangler deploy`)                                        |
+| **Build watch paths** | `apps/frame-a-memory/*`, `packages/*`, `bun.lock`, `package.json`, `tsconfig.base.json` |
 
 Notes:
 

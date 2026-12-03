@@ -1,5 +1,5 @@
 {
-  "name": "my-placeholder-company-site",
+  "name": "company-site",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -8,10 +8,6 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "format": "bun node_modules/oxfmt/bin/oxfmt --threads=1",
-    "format:check": "bun node_modules/oxfmt/bin/oxfmt --check --threads=1",
     "test": "vitest run",
     "test:watch": "vitest",
     "deploy": "wrangler pages deploy dist --project-name=my-placeholder-company"
@@ -28,12 +24,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
-    "oxlint-tsgolint": "7.0.2009",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
     "wrangler": "4.170.0"
-  },
-  "packageManager": "bun@1.4.5"
+  }
 }

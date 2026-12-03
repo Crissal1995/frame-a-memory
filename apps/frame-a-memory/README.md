@@ -43,23 +43,23 @@ bun run dev
 
 App-level scripts (run from this directory, or with `bun run --filter frame-a-memory <script>` from the root):
 
-| Command                   | What it does                                         |
-| ------------------------- | ---------------------------------------------------- |
-| `bun run dev`             | Start the dev server                                 |
-| `bun run build`           | Production build into `dist/`                        |
-| `bun run preview`         | Preview the production build locally                 |
-| `bun run check`           | Type-check with `astro check` (must pass)            |
-| `bun run test`            | Run unit tests with Vitest (`test:watch` for watch)  |
-| `bun run deploy`          | Deploy the Worker with `wrangler deploy`             |
+| Command           | What it does                                        |
+| ----------------- | --------------------------------------------------- |
+| `bun run dev`     | Start the dev server                                |
+| `bun run build`   | Production build into `dist/`                       |
+| `bun run preview` | Preview the production build locally                |
+| `bun run check`   | Type-check with `astro check` (must pass)           |
+| `bun run test`    | Run unit tests with Vitest (`test:watch` for watch) |
+| `bun run deploy`  | Deploy the Worker with `wrangler deploy`            |
 
 Repo-wide scripts (run from the repository root):
 
-| Command                     | What it does                                  |
-| --------------------------- | --------------------------------------------- |
-| `bun run lint` / `lint:fix` | Lint every workspace with oxlint              |
-| `bun run format`            | Format every workspace with oxfmt             |
-| `bun run build`             | Build all sites                               |
-| `bun run test`              | Run all test suites                           |
+| Command                     | What it does                      |
+| --------------------------- | --------------------------------- |
+| `bun run lint` / `lint:fix` | Lint every workspace with oxlint  |
+| `bun run format`            | Format every workspace with oxfmt |
+| `bun run build`             | Build all sites                   |
+| `bun run test`              | Run all test suites               |
 
 ---
 

@@ -19,6 +19,8 @@ const SITE = 'https://my-placeholder-domain.cristianosalerno1.workers.dev';
 export default defineConfig({
   site: SITE,
   output: 'static',
+  // Fixed dev port so every site in the monorepo can run at once.
+  server: { port: 4322 },
   integrations: [
     sitemap({
       // The 404 page is not a real destination and should not be indexed.

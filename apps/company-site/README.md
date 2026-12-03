@@ -21,12 +21,20 @@ This site does **not** sell anything, has no checkout, no inquiry form, and show
 - Astro content collections validated with Zod
 - **bun** for installs and scripts
 - Vitest for the small unit/content test suite
-- oxlint + oxfmt (same tools as the product repo)
-- Hosted on **Cloudflare Pages** (separate Pages project from the product)
+- oxlint + oxfmt (same tooling as the product site)
+- Hosted on **Cloudflare Pages** (its own Pages project)
 
-The visual identity (colours, radius, shadows, Caveat/Nunito fonts, logo, footer
-structure and gallery/product illustrations) was **copied** from the product repo
-so both sites feel like one brand. No code is imported across repositories.
+The visual identity (colours, radius, shadows, fonts, logo, footer structure
+and gallery/product illustrations) is shared with the product site so both feel
+like one brand. Common code can be extracted into `packages/` at the monorepo
+root when it becomes worth sharing; today the two sites intentionally keep
+their own copy of the components.
+
+---
+
+This site lives in the `apps/company-site` workspace of a bun monorepo. The
+repository root owns dependency installation and the shared tooling (lint,
+format, hooks, CI); this directory owns everything Astro-specific.
 
 ---
 
@@ -35,37 +43,49 @@ so both sites feel like one brand. No code is imported across repositories.
 Prerequisites: [bun](https://bun.sh) `1.4.5` (the version pinned in CI and
 Cloudflare Pages).
 
+Run the install once from the **repository root**, then start this site:
+
 ```bash
-bun install
-cp .env.example .env   # optional; only needed if you enable analytics
+bun install                       # at the monorepo root
+cp apps/company-site/.env.example apps/company-site/.env   # optional; analytics only
+bun run dev:company-site          # from the root; http://localhost:4322
+```
+
+Or work from this directory, which also works because `bun` resolves the
+hoisted workspace dependencies:
+
+```bash
+cd apps/company-site
 bun run dev
 ```
 
-The dev server prints the local URL (usually `http://localhost:4321`).
-
 ### Scripts
+
+App-level scripts (run from this directory, or with `bun run --filter company-site <script>` from the root):
 
 | Command           | What it does                                    |
 | ----------------- | ----------------------------------------------- |
-| `bun run dev`     | Start the Astro dev server                      |
+| `bun run dev`     | Start the Astro dev server on port 4322         |
 | `bun run build`   | Build the static site into `dist/`              |
 | `bun run preview` | Preview the production build locally            |
 | `bun run check`   | `astro check` (must pass with zero diagnostics) |
-| `bun run lint`    | Lint with oxlint (`lint:fix` to apply fixes)    |
-| `bun run format`  | Format with oxfmt (`format:check` in CI)        |
 | `bun run test`    | Run Vitest once (`test:watch` for watch mode)   |
 | `bun run deploy`  | Direct upload of `dist/` with Wrangler Pages    |
 
-Recommended pre-push check:
+Repo-wide scripts (run from the repository root):
+
+| Command                     | What it does                      |
+| --------------------------- | --------------------------------- |
+| `bun run lint` / `lint:fix` | Lint every workspace with oxlint  |
+| `bun run format`            | Format every workspace with oxfmt |
+| `bun run build`             | Build all sites                   |
+| `bun run test`              | Run all test suites               |
+
+Recommended pre-push check (from the repository root):
 
 ```bash
-bunx astro check && bun run lint && bun run format:check && bun run test && bun run build
+bun run format:check && bun run lint && bun run check && bun run test && bun run build
 ```
-
-> Tooling note: the `format` scripts invoke oxfmt's CLI through bun directly.
-> Bun's Windows bin shim can sporadically return a non-zero exit code even when
-> formatting is clean; invoking the CLI avoids that. `--threads=1` keeps the
-> output deterministic in CI.
 
 ---
 
@@ -189,22 +209,27 @@ Keep committed images web-sized: WebP/AVIF, no full-resolution originals.
 
 ## Deployment — Cloudflare Pages
 
-This site is a separate Cloudflare Pages project from the product site. The
+This site is its own Cloudflare Pages project, connected to the monorepo. The
 output is fully static (`output: 'static'`), so no server adapter is needed.
 
 ### 1. Connect the repository
 
-1. Push this repo to GitHub (public).
+1. Push the monorepo to GitHub (public).
 2. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**.
 3. Select the repository and use these settings:
 
-| Setting                    | Value                                            |
-| -------------------------- | ------------------------------------------------ |
-| **Production branch**      | `main`                                           |
-| **Framework preset**       | `Astro`                                          |
-| **Build command**          | `bun install --frozen-lockfile && bun run build` |
-| **Build output directory** | `dist`                                           |
-| **Root directory**         | `/` (repository root)                            |
+| Setting                    | Value                                                                     |
+| -------------------------- | ------------------------------------------------------------------------- |
+| **Production branch**      | `main`                                                                    |
+| **Framework preset**       | `Astro`                                                                   |
+| **Root directory**         | `apps/company-site`                                                       |
+| **Build command**          | `cd ../.. && bun install --frozen-lockfile && bun run build:company-site` |
+| **Build output directory** | `dist`                                                                    |
+| **Build watch paths**      | `apps/company-site/*`, `packages/*`, `bun.lock`, `package.json`           |
+
+The build command walks up to the workspace root, installs the single shared
+lockfile, then builds only this app. Pages resolves the output directory
+relative to the configured root directory.
 
 4. Add environment variables under **Settings → Environment variables**
    (Production **and** Preview):
@@ -217,8 +242,8 @@ output is fully static (`output: 'static'`), so no server adapter is needed.
 
 `BUN_VERSION` is the documented Cloudflare Pages variable that pins the Bun
 version used during the build. Keeping it equal to the version in
-`.github/workflows/ci.yaml` and `bun.lock` avoids “works locally, fails on
-Pages” surprises.
+`package.json` (`packageManager`) and the root `bun.lock` avoids “works locally,
+fails on Pages” surprises.
 
 5. Deploy. Every push to `main` deploys automatically.
 
@@ -239,8 +264,9 @@ Pages” surprises.
 `wrangler.toml` points at `dist/`. After authenticating Wrangler:
 
 ```bash
-bun run build
-bun run deploy
+# from the repository root
+bun run build:company-site
+bun run deploy:company-site
 # equivalent to: wrangler pages deploy dist --project-name=my-placeholder-company
 ```
 
@@ -275,7 +301,7 @@ The intended layout is:
 - `https://DOMAIN` → this company site
 - `https://frame-a-memory.DOMAIN` → the product site
 
-To set it up (in the **product** repo/Cloudflare project):
+To set it up (in the **product** Cloudflare project):
 
 1. Open the product's Cloudflare Pages project → **Custom domains**.
 2. Add `frame-a-memory.DOMAIN` and let Cloudflare create the DNS record
@@ -336,7 +362,7 @@ same tab.
 
 | Placeholder                                      | Where                                                                   |
 | ------------------------------------------------ | ----------------------------------------------------------------------- |
-| Company name and short name                      | `src/config/site.ts` (`name`, `shortName`), `README`, `LICENSE`         |
+| Company name and short name                      | `src/config/site.ts` (`name`, `shortName`), `README`, root `LICENSE`    |
 | Tagline and mission/description                  | `src/config/site.ts`, `src/config/strings.ts` (`hero.mission`)          |
 | Product titles, descriptions, images, link paths | `src/content/products/*.json`, `src/assets/products/`                   |
 | Team names, roles, bios, optional photos         | `src/content/team/*.json`                                               |
@@ -351,7 +377,7 @@ same tab.
 | Production domain                                | `astro.config.mjs` (`SITE`) and `src/config/site.ts` (Plausible domain) |
 | Product URL after subdomain setup                | `src/config/site.ts` (`productUrl`) only                                |
 | Open Graph image                                 | `public/og.png` (currently a shared brand placeholder)                  |
-| License                                          | `LICENSE`                                                               |
+| License                                          | root `LICENSE`                                                          |
 | Cloudflare project name                          | `package.json` (`deploy`), `wrangler.toml`, README                      |
 
 Legal pages are intentionally **not** duplicated here. The footer links to the
@@ -363,4 +389,4 @@ data-collecting features later.
 
 ## License
 
-See `LICENSE` (placeholder — choose a license before publishing).
+See the root `LICENSE` file (placeholder — choose a license before publishing).
