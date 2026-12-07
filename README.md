@@ -27,16 +27,17 @@ bun dev
 
 ### Scripts
 
-| Command                   | What it does                                         |
-| ------------------------- | ---------------------------------------------------- |
-| `bun dev`                 | Start the dev server                                 |
-| `bun build`               | Production build into `dist/`                        |
-| `bun preview`             | Preview the production build locally                 |
-| `bun check`               | Type-check with `astro check` (must pass)            |
-| `bun lint` / `lint:fix`   | Lint with ESLint                                     |
-| `bun format`              | Format with Prettier                                 |
-| `bun test` / `test:watch` | Run unit tests with Vitest (`vitest run` / `vitest`) |
-| `bun run deploy`          | Upload `dist/` to Cloudflare Pages via wrangler      |
+| Command                   | What it does                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------ |
+| `bun dev`                 | Start the dev server                                                           |
+| `bun build`               | Production build into `dist/`                                                  |
+| `bun preview`             | Create/update a Cloudflare Preview for the current branch (`wrangler preview`) |
+| `bun preview:local`       | Preview the production build locally (`astro preview`)                         |
+| `bun check`               | Type-check with `astro check` (must pass)                                      |
+| `bun lint` / `lint:fix`   | Lint with ESLint                                                               |
+| `bun format`              | Format with Prettier                                                           |
+| `bun test` / `test:watch` | Run unit tests with Vitest (`vitest run` / `vitest`)                           |
+| `bun run deploy`          | Upload `dist/` to Cloudflare Pages via wrangler                                |
 
 ---
 
